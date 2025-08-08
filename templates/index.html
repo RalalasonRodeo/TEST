@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Prédiction Prix Voiture</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 30px;
+        }
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 400px;
+            margin: auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        }
+        select, input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 10px;
+        }
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            background-color: #4CAF50;
+            border: none;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+            border-radius: 5px;
+        }
+        .result {
+            margin-top: 20px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Estimation du prix d'une voiture</h2>
+        <form action="/predict" method="post">
+            <label>Année</label>
+            <select name="year" required>
+                <option value="">-- Choisir l'année --</option>
+                {% for y in years %}
+                    <option value="{{ y }}">{{ y }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Marque (make)</label>
+            <select name="make" required>
+                <option value="">-- Choisir la marque --</option>
+                {% for m in makes %}
+                    <option value="{{ m }}">{{ m }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Modèle</label>
+            <select name="model" required>
+                <option value="">-- Choisir le modèle --</option>
+                {% for mo in models %}
+                    <option value="{{ mo }}">{{ mo }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Finition (trim)</label>
+            <select name="trim" required>
+                <option value="">-- Choisir la finition --</option>
+                {% for t in trims %}
+                    <option value="{{ t }}">{{ t }}</option>
+                {% endfor %}
+            </select>
+
+            <label>Kilométrage (miles)</label>
+            <input type="number" name="miles" required placeholder="Ex : 45000" min="0">
+
+            <button type="submit">Prédire</button>
+        </form>
+
+        {% if prediction_text %}
+            <div class="result">{{ prediction_text }}</div>
+        {% endif %}
+    </div>
+</body>
+</html>
