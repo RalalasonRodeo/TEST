@@ -8,6 +8,7 @@ import joblib
 
 # Charger dataset (assure-toi que 'car_data.csv' est dans le même dossier)
 df = pd.read_csv("carvana_car_sold-2022-08.csv")
+print(df)
 
 
 # # Colonnes utilisées - adapte selon ton dataset
