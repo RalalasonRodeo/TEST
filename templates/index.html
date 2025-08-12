@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Prédiction Prix Voiture</title>
+    <title>Car Price Prediction</title>
     <style>
         body {
             font-family: Arial;
@@ -35,55 +35,48 @@
         .result {
             margin-top: 20px;
             font-weight: bold;
-            color: green;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h2>Estimation du prix d'une voiture</h2>
-        <form action="/predict" method="post">
-            <label>Année</label>
-            <select name="year" required>
-                <option value="">-- Choisir l'année --</option>
-                {% for y in years %}
-                    <option value="{{ y }}">{{ y }}</option>
-                {% endfor %}
-            </select>
-
-            <label>Marque (make)</label>
-            <select name="make" required>
-                <option value="">-- Choisir la marque --</option>
+        <h2>Estimate Car Price</h2>
+        <form id="predict-form">
+            <label>Make</label>
+            <select name="make" id="make" required>
+                <option value="">-- Select Make --</option>
                 {% for m in makes %}
                     <option value="{{ m }}">{{ m }}</option>
                 {% endfor %}
             </select>
 
-            <label>Modèle</label>
-            <select name="model" required>
-                <option value="">-- Choisir le modèle --</option>
-                {% for mo in models %}
-                    <option value="{{ mo }}">{{ mo }}</option>
-                {% endfor %}
+            <label>Model</label>
+            <select name="model" id="model" required>
+                <option value="">-- Select Model --</option>
             </select>
 
-            <label>Finition (trim)</label>
-            <select name="trim" required>
-                <option value="">-- Choisir la finition --</option>
-                {% for t in trims %}
-                    <option value="{{ t }}">{{ t }}</option>
-                {% endfor %}
+            <label>Trim</label>
+            <select name="trim" id="trim" required>
+                <option value="">-- Select Trim --</option>
             </select>
 
-            <label>Kilométrage (miles)</label>
-            <input type="number" name="miles" required placeholder="Ex : 45000" min="0">
+            <label>Year</label>
+            <select name="year" id="year" required>
+                <option value="">-- Select Year --</option>
+            </select>
 
-            <button type="submit">Prédire</button>
+            <label>Mileage</label>
+            <input type="number" name="miles" required placeholder="e.g., 45000" min="0">
+
+            <button type="submit">Predict</button>
         </form>
 
-        {% if prediction_text %}
-            <div class="result">{{ prediction_text }}</div>
-        {% endif %}
+        <div id="result" class="result"></div>
     </div>
+
+    <script>
+        const carData = {{ car_data|safe }};
+    </script>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>
 </html>
